@@ -55,12 +55,11 @@ One build-time warning: Next.js misidentifies the workspace root because of an u
 | K21 | No written rule for `text-text` vs `text-white` | Medium | M | Done |
 | K22 | No shared type-scale tokens; display sizes/eyebrow labels drift per file | Medium | M | Done |
 | K23 | `--spacing-section` token unused; `About.tsx`'s `mb-80` needs checking | Medium | S | Done |
-| K24 | `SectionTitle`'s accent-word emphasis is hardcoded, not opt-in | Medium | S | Done* |
-| K25 | Case-study meta-label em-dash pattern; uninformative mono labels | Low | S | Done* |
+| K24 | `SectionTitle`'s accent-word emphasis is hardcoded, not opt-in | Medium | S | Done |
+| K25 | Case-study meta-label em-dash pattern; uninformative mono labels | Low | S | Done |
 
 *Status: Open = no decision yet · Decided = approach agreed, not yet implemented · Done = fixed and verified.*
 *K20–K25: verify at 390px and 1440px in addition to the usual `tsc`/build checks before marking Done.*
-*Done\* = code-verified (`tsc`/ESLint/build clean) but not yet checked live in a browser — tooling was unavailable at the time. See K24's note.*
 
 ---
 
@@ -357,7 +356,7 @@ Verified: `tsc --noEmit`, ESLint, and `next build` all clean; grepped for zero r
 
 `SectionTitle.tsx`: renamed `ColoredMiddle` (always-accented) to `Middle` (plain text prop) and added `accentMiddle?: boolean` (default `false`). When `false`, the middle line renders as a plain `{Middle}` string with the same sans-serif styling as `Left`/`Right`; when `true`, it keeps the original `<em className="font-serif text-accent font-normal">` treatment. Applied: `About.tsx` passes `accentMiddle` (the only one); `Capabilities.tsx`, `Contact.tsx`, and `SidePanel.tsx` (covering both `HorizontalScroll.tsx` headings) just renamed the prop, now rendering plain. Verified: `tsc --noEmit`, ESLint, and `next build` all clean; grepped for zero remaining `ColoredMiddle` references.
 
-**Not verified live this pass:** both browser paths (the sandboxed `chrome-devtools` MCP tool and `claude-in-chrome`, whose extension isn't connected in this environment) were unavailable, and the dev server had been killed twice already by the environment's low-memory reaper. Asked how to proceed; the decision was to close this out on the strength of the static checks rather than wait on tooling — this is a low-risk change (a prop rename behind an explicit opt-in boolean, default renders as plain text exactly matching the four non-About headings' old visual weight minus the color/italic). Worth a quick manual look at `/`'s Capabilities and Contact sections and the About heading next time the site is open, to confirm the four de-accented headings read fine as plain text and About's accent still looks right.
+**Live-verified (2026-11-28):** both browser paths were unavailable at fix time (see above), so this was closed on static checks alone and marked `Done*` pending a live look. Chrome-devtools reconnected in a later session — screenshotted `/` at 1440px and 390px: Capabilities' "Craft at every layer." and Contact's "Let's build something worth keeping." both render as plain cream text with no accent/italic, and About's "Small studio. Considered Work." correctly keeps the accent on "Considered." No console errors. Upgraded to plain `Done`.
 
 ---
 
@@ -410,7 +409,7 @@ const nextConfig: NextConfig = {
 
 Verified: `tsc --noEmit`, ESLint, and `next build` all clean; re-grepped for zero remaining rendered em-dashes in tracked-caps labels.
 
-**Not verified live.** Same tooling gap as K24 — both the sandboxed `chrome-devtools` MCP tool and `claude-in-chrome` (extension still not connected, re-checked just now) are unavailable. Given this is a pure text/punctuation substitution with no logic change, closing this out the same way K24 was resolved rather than re-asking. Worth a glance at the Hero, About, Footer, `/work`, and a case-study page next time the site's open, to confirm the middle dots read cleanly in each label's actual width.
+**Live-verified (2026-11-28):** same tooling gap as K24 at fix time, closed on static checks alone and marked `Done*`. Chrome-devtools reconnected in a later session — screenshotted Hero ("Selected Work · 2024"), About ("Studio · 2024"), and Footer ("Kova Studio © 2026 · Ljubljana, Slovenia") at 1440px and 390px; all three middle dots render cleanly with no wrapping or spacing issues. No console errors. Upgraded to plain `Done`.
 
 ---
 
