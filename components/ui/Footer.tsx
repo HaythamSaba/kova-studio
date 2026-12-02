@@ -17,7 +17,6 @@ export default function Footer() {
   return (
     <footer className="relative px-8 md:px-16 pt-16 pb-10 border-t border-border">
       <div className="max-w-350 mx-auto">
-        {/* Top row */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-60 relative">
           <div className="col-span-2 md:col-span flex flex-col gap-4">
             <Link
@@ -41,9 +40,6 @@ export default function Footer() {
           </div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mb-20">
-          {/* Studio Info */}
-
-          {/* Navigation */}
           <div className="flex flex-col gap-3">
             <p className="font-mono text-sm uppercase tracking-eyebrow-wide mb-1">
               Navigate
@@ -73,7 +69,6 @@ export default function Footer() {
             <p className="font-sans text-sm text-muted">Ljubljana, Slovenia</p>
           </div>
 
-          {/* Disclosure */}
           <div className="flex flex-col gap-3">
             <p className="font-mono text-sm uppercase tracking-eyebrow-wide mb-1">
               Note
@@ -85,14 +80,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom row */}
         <div className="flex flex-col md:flex-row item-start md:items-center justify-between gap-4 pt-8 border-t border-border">
-          {/* Copyright */}
           <p className="font-mono text-eyebrow uppercase tracking-eyebrow text-accent">
             Kova Studio © {year} · Ljubljana, Slovenia
           </p>
 
-          {/* Back to top */}
           <motion.button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             whileHover={{ y: -2 }}

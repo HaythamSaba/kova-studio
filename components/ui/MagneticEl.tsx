@@ -1,4 +1,3 @@
-// components/ui/MagneticEl.tsx
 "use client";
 
 import { useRef, useState } from "react";
@@ -31,16 +30,13 @@ export default function MagneticEl({
 
     const rect = el.getBoundingClientRect();
 
-    // Distance from cursor to element centre
     const x = e.clientX - (rect.left + rect.width / 2);
     const y = e.clientY - (rect.top + rect.height / 2);
 
-    // Apply strength multiplier
     setPos({ x: x * strength, y: y * strength });
   }
 
   function handleMouseLeave() {
-    // Spring back to origin
     setPos({ x: 0, y: 0 });
   }
 

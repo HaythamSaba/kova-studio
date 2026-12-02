@@ -99,7 +99,6 @@ export default function HorizontalScroll() {
             {String(projects.length).padStart(2, "0")}
           </p>
         </div>
-        {/* Track */}
         <div className="w-full h-px bg-border overflow-hidden">
           {/* Fill - scaled from 0 to 1 via ScrollTrigger onUpdate */}
           <div
@@ -130,12 +129,10 @@ export default function HorizontalScroll() {
           </p>
         </SidePanel>
 
-        {/* Project cards */}
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />
         ))}
 
-        {/* Outro card - Call to action */}
         <SidePanel
           label="Start a project"
           titleLeft={["Have something"]}

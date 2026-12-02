@@ -26,7 +26,6 @@ const ProjectDetailedCard = forwardRef<
       onMouseLeave={onLeave}
     >
       <Link href={`/work/${project.slug}`} className="block">
-        {/* Main Image Container */}
         <div
           className={`relative w-full overflow-hidden bg-surface ${
             format === "landscape" ? "aspect-16/10" : "aspect-3/4"
@@ -47,12 +46,10 @@ const ProjectDetailedCard = forwardRef<
             />
           </div>
 
-          {/* Premium Minimal Overlay */}
           <div
             className={`absolute inset-0 bg-bg transition-opacity duration-700 ${isHovered ? "opacity-20" : "opacity-0"}`}
           />
 
-          {/* Project title that appears only on hover inside the card */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <motion.h3
               initial={{ opacity: 0, scale: 0.8 }}
@@ -84,7 +81,6 @@ const ProjectDetailedCard = forwardRef<
             </span>
           </div>
 
-          {/* Aesthetic progress bar that fills on hover */}
           <div className="w-full h-1px bg-border mt-2 relative overflow-hidden">
             <motion.div
               initial={{ x: "-100%" }}

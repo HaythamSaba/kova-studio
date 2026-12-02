@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           color: "#f0ebe3",
         }}
       >
-        {/* ── Mark — matches favicon.svg ───────────────── */}
+        {/* Mark — matches favicon.svg */}
         <div
           style={{
             display: "flex",
@@ -41,7 +41,6 @@ export default function OpengraphImage() {
           />
         </div>
 
-        {/* ── Title + tagline ───────────────────────────── */}
         <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div
             style={{
@@ -65,7 +64,6 @@ export default function OpengraphImage() {
           </div>
         </div>
 
-        {/* ── Footer label ───────────────────────────────── */}
         <div
           style={{
             display: "flex",

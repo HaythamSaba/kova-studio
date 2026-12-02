@@ -36,7 +36,6 @@ const CaseStudyMetaRow = forwardRef<HTMLDivElement, { project: Project }>(
               style={{ backgroundColor: project.color }}
             />
 
-            {/* Content — z-10 sits above fill ─── */}
             <div className="relative z-10">
               <p className="font-mono text-eyebrow uppercase mb-2 tracking-eyebrow text-text">
                 {label}

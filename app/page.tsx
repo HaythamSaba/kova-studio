@@ -1,4 +1,3 @@
-// app/page.tsx
 import Hero from "@/components/sections/Hero";
 import WorkGrid from "@/components/sections/WorkGrid";
 import HorizontalScroll from "@/components/sections/HorizontalScroll";

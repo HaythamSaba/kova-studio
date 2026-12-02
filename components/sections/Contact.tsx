@@ -1,4 +1,3 @@
-// components/sections/Contact.tsx
 "use client";
 
 import { useState } from "react";
@@ -19,7 +18,6 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [toastId, setToastId] = useState(0); // increment to re-trigger toast
 
-  // ── Copy to clipboard ─────────────────────────────
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(EMAIL);
@@ -39,7 +37,6 @@ export default function Contact() {
       id="contact"
       className="relative py-section md:py-section-lg px-8 md:px-16 border-t border-border overflow-hidden"
     >
-      {/* ── Background accent mark ────────────────── */}
       {/* Large faint serif character — pure decoration */}
       <div
         aria-hidden="true"
@@ -50,12 +47,9 @@ export default function Contact() {
       </div>
 
       <div className="max-w-350 mx-auto relative">
-        {/* ── Section header ───────────────────────── */}
         <SectionHeader leftTitle="Contact" rightTitle="Ljubljana, EU" />
 
-        {/* ── Main headline ────────────────────────── */}
-        {/* clamp ensures it fills the viewport without */}
-        {/* overflowing — scales between min and max    */}
+        {/* clamp ensures it fills the viewport without overflowing — scales between min and max */}
         <SectionTitle
           as="h2"
           Left={["Let's build", "something"]}
@@ -63,7 +57,6 @@ export default function Contact() {
           style={{ fontSize: "clamp(48px, 9vw, 160px)" }}
         />
 
-        {/* ── Content row — Framer, staggered children ──── */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -74,7 +67,6 @@ export default function Contact() {
           }}
           className="flex flex-col md:flex-row justify-around gap-10 md:gap-0 mt-20"
         >
-          {/* ── Email block ──────────────────────── */}
           <motion.div
             variants={{
               hidden: { y: 32, opacity: 0 },
@@ -90,7 +82,6 @@ export default function Contact() {
               Write to us
             </p>
 
-            {/* Clickable email — copies on click */}
             <button
               onClick={handleCopy}
               data-cursor="hover"
@@ -100,7 +91,6 @@ export default function Contact() {
               <span className="font-sans text-text text-lg hover:text-accent transition-colors duration-300">
                 {EMAIL}
               </span>
-              {/* Copy icon — swaps on copy */}
               <motion.span
                 animate={{ rotate: copied ? 360 : 0 }}
                 transition={{ duration: 0.4, ease: EXPO_OUT }}
@@ -115,7 +105,6 @@ export default function Contact() {
             </p>
           </motion.div>
 
-          {/* ── Based in block ───────────────────── */}
           <motion.div
             variants={{
               hidden: { y: 32, opacity: 0 },
@@ -141,7 +130,6 @@ export default function Contact() {
             </p>
           </motion.div>
 
-          {/* ── Socials block ────────────────────── */}
           <motion.div
             variants={{
               hidden: { y: 32, opacity: 0 },
@@ -167,8 +155,6 @@ export default function Contact() {
         </motion.div>
       </div>
 
-      {/* ── Toast notification ───────────────────────── */}
-      {/* Fixed bottom-centre — appears on email copy    */}
       <div
         className="fixed bottom-8 left-1/2 -translate-x-1/2 z-200 pointer-events-none"
         role="status"

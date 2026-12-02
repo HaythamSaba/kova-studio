@@ -1,4 +1,3 @@
-// components/Preloader.tsx
 "use client";
 
 import { useLayoutEffect, useState } from "react";
@@ -6,9 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SHARP } from "@/lib/easings";
 import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 
-// ── Variants ──────────────────────────────────────────
-
-// The full-screen overlay — wipes upward on exit
 const overlayVariants = {
   initial: { y: 0 },
   exit: {
@@ -22,7 +18,6 @@ const overlayVariants = {
   },
 };
 
-// The counter number
 const counterVariants = {
   initial: { opacity: 1 },
   exit: {
@@ -43,10 +38,10 @@ export default function Preloader() {
   // dismisses it before paint when it shouldn't run at all.
   const [visible, setVisible] = useState(true);
 
-  // ── Skip for reduced motion / a repeat visit this session; ──
-  // otherwise count 0 → 100 over a fixed ~600ms. useLayoutEffect,
-  // not useEffect: the skip decision runs before the browser
-  // paints, so a skip never flashes the full overlay for a frame.
+  // Skip for reduced motion or a repeat visit this session; otherwise count
+  // 0 → 100 over a fixed ~600ms. useLayoutEffect, not useEffect: the skip
+  // decision runs before the browser paints, so a skip never flashes the
+  // full overlay for a frame.
   useLayoutEffect(() => {
     if (prefersReducedMotion() || sessionStorage.getItem(SESSION_KEY)) {
       setVisible(false);
@@ -84,7 +79,6 @@ export default function Preloader() {
           exit="exit"
           className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-bg"
         >
-          {/* ── Grain texture overlay ─────────────── */}
           {/* Adds the warm, tactile feel of the brand */}
           <div
             aria-hidden="true"
@@ -96,7 +90,6 @@ export default function Preloader() {
             }}
           />
 
-          {/* ── Studio name — top left ────────────── */}
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -106,7 +99,6 @@ export default function Preloader() {
             Kova Studio
           </motion.p>
 
-          {/* ── Year — top right ─────────────────── */}
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,10 +108,8 @@ export default function Preloader() {
             Est. 2020
           </motion.p>
 
-          {/* ── Counter ───────────────────────────── */}
           <div className="relative flex flex-col items-center gap-6">
             <motion.div variants={counterVariants} className="overflow-hidden">
-              {/* The number itself */}
               <motion.p
                 key={count} // re-mounts on every count change
                 initial={{ opacity: 0 }}
@@ -131,7 +121,6 @@ export default function Preloader() {
               </motion.p>
             </motion.div>
 
-            {/* Progress bar */}
             <div className="w-48 h-px bg-border overflow-hidden">
               <motion.div
                 className="h-full bg-accent origin-left"
@@ -140,7 +129,6 @@ export default function Preloader() {
               />
             </div>
 
-            {/* Label */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -151,7 +139,6 @@ export default function Preloader() {
             </motion.p>
           </div>
 
-          {/* ── Location tag — bottom left ────────── */}
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}

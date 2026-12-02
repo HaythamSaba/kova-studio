@@ -1,4 +1,3 @@
-// components/Navbar.tsx
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
@@ -61,10 +60,6 @@ export default function Navbar() {
     },
   };
 
-  // ── Mounted guard — prevents hydration mismatch ──
-  // useScroll produces different values on server vs client.
-  // We only render the progress line after mount.
-
   const lenis = useLenis();
 
   const { scrollYProgress } = useScroll();
@@ -74,7 +69,6 @@ export default function Navbar() {
     restDelta: 0.001,
   });
 
-  // ── IntersectionObserver ──────────────────────────
   useEffect(() => {
     const sentinel = document.querySelector("#hero-sentinel");
     if (!sentinel) return;
@@ -129,7 +123,6 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  // ── Smooth scroll via Lenis ───────────────────────
   function handleNavClick(
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -156,14 +149,12 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Scroll progress line — client only, no SSR */}
       <motion.div
         suppressHydrationWarning
         className="fixed top-0 left-0 right-0 z-60 h-px bg-accent origin-left"
         style={{ scaleX }}
       />
 
-      {/* Main navbar */}
       <motion.header
         variants={navVariants}
         animate={state}
@@ -171,7 +162,6 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 border-b"
       >
         <nav className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
-          {/* Logo */}
           <Link href="/">
             <Image
               src="/images/logo.png"
@@ -182,7 +172,6 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop links */}
           <ul className="hidden md:flex items-center gap-10">
             {links.map((link) => (
               <li key={link.href}>
@@ -203,7 +192,6 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* CTA — uses Lenis scroll */}
           <div className="hidden md:block">
             <a
               href="#contact"
@@ -214,7 +202,6 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile hamburger */}
           <button
             ref={hamburgerRef}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -251,7 +238,6 @@ export default function Navbar() {
         </nav>
       </motion.header>
 
-      {/* Mobile menu */}
       <AnimatePresence mode="wait">
         {menuOpen && (
           <motion.div

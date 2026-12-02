@@ -6,7 +6,6 @@ import { EXPO_OUT } from "@/lib/easings";
 import SectionHeader from "../ui/SectionHeader";
 import SectionTitle from "../ui/SectionTitle";
 
-// ── Services data ─────────────────────────────────────
 const services = [
   {
     index: "01",
@@ -47,13 +46,11 @@ export default function Capabilities() {
       className="relative py-section md:py-section-lg px-8 md:px-16 border-t border-border"
     >
       <div className="max-w-350 mx-auto">
-        {/* Section header */}
         <SectionHeader
           leftTitle="What We Do"
           rightTitle={`${services.length} Services`}
         />
 
-        {/* Intro headline */}
         <div className="flex flex-col p-8">
           <div className="relative mb-20">
             <div className="w-48 sm:w-64 md:w-80 h-30 bg-accent -top-16 absolute" />
@@ -64,8 +61,6 @@ export default function Capabilities() {
             />
           </div>
 
-          {/* Tiles grid */}
-          {/* 2*2 on desktop, 1 column on mobile */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
             {services.map((service, i) => (
               <motion.div
@@ -79,7 +74,6 @@ export default function Capabilities() {
                 onMouseLeave={() => setHoveredIndex(null)}
                 data-cursor="hover"
               >
-                {/* ── Hover fill ─────────────────────── */}
                 <motion.div
                   animate={{
                     clipPath:
@@ -90,9 +84,7 @@ export default function Capabilities() {
                   transition={{ duration: 1, ease: EXPO_OUT }}
                   className="absolute inset-0 bg-accent pointer-events-none"
                 />
-                {/* Tile content */}
                 <div className="relative flex flex-col gap-8">
-                  {/* Top row - index + arrow */}
                   <div className="flex items-center justify-between">
                     <span
                       className="font-mono text-eyebrow uppercase tracking-eyebrow"
@@ -106,7 +98,6 @@ export default function Capabilities() {
                       {service.index}
                     </span>
 
-                    {/* Arrow - rotates on hover */}
                     <motion.span
                       animate={{ rotate: hoveredIndex === i ? -45 : 0 }}
                       transition={{ duration: 0.3, ease: EXPO_OUT }}
@@ -122,12 +113,10 @@ export default function Capabilities() {
                     </motion.span>
                   </div>
 
-                  {/* Title */}
                   <h3 className="font-serif text-tile-title leading-[0.95] text-text">
                     {service.title}
                   </h3>
 
-                  {/* Description */}
                   <p
                     className="font-sans text-sm leading-relaxed max-w-xs"
                     style={{
@@ -140,7 +129,6 @@ export default function Capabilities() {
                     {service.description}
                   </p>
 
-                  {/* Detail line - slides in on hover */}
                   <AnimatePresence>
                     {hoveredIndex === i ? (
                       <motion.div

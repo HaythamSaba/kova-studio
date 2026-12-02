@@ -17,7 +17,6 @@ const CaseStudyImageGrid = forwardRef<
 
   return (
     <div ref={ref} className="relative mb-20">
-      {/* ── Sticky inner — stays centred during pin ──── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[
           {
@@ -60,7 +59,6 @@ const CaseStudyImageGrid = forwardRef<
               </motion.div>
             </div>
 
-            {/* Hover overlay — unchanged */}
             <motion.div
               className="absolute inset-0 z-10 flex flex-col justify-center items-center bg-surface/50 p-8"
               variants={{

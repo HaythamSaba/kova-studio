@@ -21,7 +21,6 @@ const containerVariants = (delay: number, stagger: number): Variants => ({
   },
 });
 
-// Each Character's animation
 const charVariants: Variants = {
   hidden: {
     y: "110%", // start below the baseline (clipped by overflow-hidden)
@@ -66,7 +65,7 @@ export default function SplitText({
               </motion.span>
             </span>
           ))}
-          {/* Space between words - no animation, juust structural */}
+          {/* Space between words — no animation, purely structural */}
           {wordIndex < words.length - 1 && (
             <span className="inline-block">&nbsp;</span>
           )}

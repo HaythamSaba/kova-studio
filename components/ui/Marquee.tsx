@@ -34,7 +34,6 @@ export default function Marquee() {
 
   useEffect(() => {
   if (prefersReducedMotion()) {
-    // show content statically - no animation or movement
     if (trackRef.current) {
       trackRef.current.style.transform = "translateX(0)";
     }
@@ -77,7 +76,6 @@ export default function Marquee() {
           clearTimeout(scrollTimeoutRef.current);
         }
 
-        // After scroll stops, return to normal speed
         scrollTimeoutRef.current = setTimeout(() => {
           if (tweenRef.current) {
             gsap.to(tweenRef.current, {
@@ -91,7 +89,6 @@ export default function Marquee() {
       }
     }
 
-    // ── Hover — pause on enter, resume on leave ──────
     function handleMouseEnter() {
       if (tweenRef.current) {
         gsap.to(tweenRef.current, {
@@ -140,8 +137,7 @@ export default function Marquee() {
       className="relative py-5 border-y border-border overflow-hidden bg-bg"
       aria-hidden="true"
     >
-      {/* /* Fade masks — left and right edges fade out */}
-      {/* Creates the illusion of infinite content    */}
+      {/* Fade masks on the edges create the illusion of infinite content */}
       <div
         className="absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none"
         style={{

@@ -1,10 +1,8 @@
-// components/cursor/CustomCursor.tsx
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useMousePosition } from "@/lib/useMousePosition";
 
-// ── Detect touch device ─────────────────────────────
 // useSyncExternalStore reads this external (non-React) browser state
 // safely across SSR/hydration: the server snapshot is always `false`,
 // matching the client's first render, then it re-syncs to the real
@@ -39,7 +37,6 @@ export default function CustomCursor() {
     getServerSnapshot,
   );
 
-  // ── Hover detection ──────────────────────────────
   useEffect(() => {
     if (isTouchDevice) return;
 
@@ -73,7 +70,6 @@ export default function CustomCursor() {
     };
   }, [isTouchDevice]);
 
-  // ── rAF lerp loop ────────────────────────────────
   useEffect(() => {
     if (isTouchDevice) return;
 
@@ -103,12 +99,10 @@ export default function CustomCursor() {
     return () => cancelAnimationFrame(rafId);
   }, [isTouchDevice, mouse]);
 
-  // ── Don't render on touch devices ───────────────
   if (isTouchDevice) return null;
 
   return (
     <>
-      {/* Dot */}
       <div
         ref={dotRef}
         aria-hidden="true"
@@ -124,7 +118,6 @@ export default function CustomCursor() {
         />
       </div>
 
-      {/* Ring */}
       <div
         ref={ringRef}
         aria-hidden="true"

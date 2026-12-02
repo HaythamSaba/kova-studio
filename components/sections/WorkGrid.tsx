@@ -38,14 +38,12 @@ export default function WorkGrid() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const mouse = useMousePosition();
 
-  // THe floating image element - animate directly via style
+  // The floating image element — animated directly via style, not React state
   const imageRef = useRef<HTMLDivElement>(null);
-  // Current lerp position
   const imgPos = useRef({ x: 0, y: 0 });
 
   const activeProject = projects.find((p) => p.slug === activeSlug) ?? null;
 
-  // rAF lerp loop for floating image
   useEffect(() => {
     let rafId: number;
     function lerp(current: number, target: number, factor: number) {
@@ -78,11 +76,9 @@ export default function WorkGrid() {
 
   return (
     <section id="work" className="relative py-section px-8 md:px-16">
-      {/* Section Header */}
       <div className="max-w-200 mx-auto">
         <SectionHeader leftTitle="Selected Work" rightTitle={`${projects.length} Projects`} />
 
-        {/* Project rows */}
         <ul className="divide-y divide-border">
           {projects.map((project, index) => (
             <ProjectRow
@@ -137,7 +133,6 @@ export default function WorkGrid() {
                   sizes="460px"
                 />
 
-                {/* Project label overlay */}
                 <div className="w-full h-full flex-flex-col justify-end p-6">
                   <p className="font-mono text-eyebrow uppercase tracking-eyebrow text-white/50 mb-1">
                     {activeProject.category}

@@ -151,16 +151,12 @@ export default function CaseStudy({ project }: { project: Project }) {
 
   return (
     <article className="bg-bg text-text min-h-screen">
-      {/* ── Hero ──────────────────────────────────── */}
       <CaseStudyHero project={project} />
 
-      {/* ── Project details ──────────────────────── */}
       <div className="px-8 md:px-16 py-16">
         <div className="max-w-350 mx-auto">
-          {/* ── Meta row — GSAP stagger ─────────────── */}
           <CaseStudyMetaRow ref={detailsRef} project={project} />
 
-          {/* ── Tagline ──────────────────────────────── */}
           <motion.div
             initial={{ y: 32, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -173,14 +169,12 @@ export default function CaseStudy({ project }: { project: Project }) {
             </p>
           </motion.div>
 
-          {/* ── Image grid ──────────────────────────── */}
           <CaseStudyImageGrid
             ref={imageGridRef}
             project={project}
             imageInnerRefs={imageInnerRefs}
           />
 
-          {/* ── Wide image → background for nav ─────────── */}
           <CaseStudyFooterNav
             ref={wideImageRef}
             imageInnerRef={imageInnerRef}

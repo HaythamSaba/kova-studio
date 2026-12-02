@@ -17,7 +17,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       data-cursor="hover"
       className="group shrink-0 flex flex-col h-[65vh] w-[38vw] max-w-130 min-w-75"
     >
-      {/* Image */}
       <div className="relative flex-1 overflow-hidden mb-5">
         <Image
           src={project.images.landscape}
@@ -26,13 +25,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 40vw"
         />
-        {/* Hover overlay */}
         <div className="absolute inset-0 bg-bg/0 group-hover:bg-bg/20 transition-colors duration-500" />
         <span className="absolute top-5 right-5 font-mono text-[10px] text-white/40 tracking-widest">
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        {/* View label - slides up on hover */}
         <motion.div
           initial={{ y: 12, opacity: 0 }}
           whileHover={{ y: 0, opacity: 1 }}

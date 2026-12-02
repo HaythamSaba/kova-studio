@@ -44,7 +44,6 @@ export default function ProjectRow({
         href={`/work/${project.slug}`}
         className="flex items-center justify-between py-7 md:py-9 gap-4"
       >
-        {/* Left: index + title */}
         <div className="flex items-baseline gap-6 md:gap-10">
           <span className="font-mono text-[10px] text-muted tracking-widest w-6 shrink-0">
             {String(index + 1).padStart(2, "0")}
@@ -53,7 +52,6 @@ export default function ProjectRow({
             {project.title}
           </span>
         </div>
-        {/* Right: meta */}
         <div className="hidden md:flex items-center gap-10 shrink-0">
           <span className="font-sans text-sm text-muted">
             {project.category}
@@ -61,7 +59,6 @@ export default function ProjectRow({
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted w-20 text-right">
             {project.location}
           </span>
-          {/* Arrow - slides in on hover */}
           <motion.span
             animate={{ x: isActive ? 0 : -6, opacity: isActive ? 1 : 0 }}
             transition={{ duration: 0.3, ease: EXPO_OUT }}

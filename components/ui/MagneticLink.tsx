@@ -17,7 +17,6 @@ export default function MagneticLink({ href, children }: MagneticLinkProps) {
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
-    // Distance from cursor to element centre
     const x = e.clientX - (rect.left + rect.width / 2);
     const y = e.clientY - (rect.top + rect.height / 2);
 
@@ -26,7 +25,6 @@ export default function MagneticLink({ href, children }: MagneticLinkProps) {
   }
 
   function handleMouseLeave() {
-    // Spring back to origin
     setPos({ x: 0, y: 0 });
   }
 

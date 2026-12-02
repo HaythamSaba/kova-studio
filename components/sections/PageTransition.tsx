@@ -3,9 +3,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
-// The curtain - full screen wipe between pages
-// Sits above everytging, wipes down then back up
-
 export default function PageTransition({
   children,
 }: {
@@ -67,8 +64,6 @@ export default function PageTransition({
 
   return (
     <>
-      {/* Full Screen curtain */}
-      {/* Wipes over the pge during navigation */}
       <AnimatePresence mode="wait">
         <motion.div
           key={pathName + "-curtain"}
@@ -80,7 +75,6 @@ export default function PageTransition({
           aria-hidden="true"
         />
       </AnimatePresence>
-      {/* Page content */}
       <AnimatePresence mode="wait">
         <motion.div
           key={pathName}

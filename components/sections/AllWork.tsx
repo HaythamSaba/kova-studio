@@ -24,7 +24,6 @@ export default function AllWork() {
 
   useEffect(() => {
     if (prefersReducedMotion()) {
-      // Show all cards immediately
       cardRefs.current.forEach((card) => {
         if (!card) return;
         card.style.clipPath = "inset(0% 0% 0% 0%)";
@@ -34,7 +33,6 @@ export default function AllWork() {
     }
     
     const ctx = gsap.context(() => {
-      // 1. Hero Parallax (Cleaner, no scale)
       gsap.to(heroRef.current, {
         scrollTrigger: {
           trigger: heroRef.current,
@@ -47,14 +45,12 @@ export default function AllWork() {
         ease: "none",
       });
 
-      // 2. The Kinetic Grid Reveal
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
 
         const innerImage = card.querySelector(".card-image-inner");
         const categoryTag = card.querySelector(".category-tag");
 
-        // Entrance: Scale + Y-Travel + Auto-Alpha
         gsap.fromTo(
           card,
           {
@@ -77,7 +73,6 @@ export default function AllWork() {
           },
         );
 
-        // Smooth Image Parallax (The "Window" Effect)
         if (innerImage) {
           gsap.to(innerImage, {
             yPercent: 15,
@@ -91,7 +86,6 @@ export default function AllWork() {
           });
         }
 
-        // Horizontal Ghosting of the category tag
         if (categoryTag) {
           gsap.to(categoryTag, {
             x: i % 2 === 0 ? 30 : -30, // Move right if left column, left if right column
@@ -114,7 +108,6 @@ export default function AllWork() {
 
   return (
     <main ref={containerRef} className="bg-bg text-text min-h-screen">
-      {/* HERO */}
       <AllWorkHero
         ref={heroRef}
         headlineRef={headlineRef}
@@ -122,7 +115,6 @@ export default function AllWork() {
         ghostRef={ghostRef}
       />
 
-      {/* GRID */}
       <div ref={gridRef} className="px-8 md:px-16 py-section">
         <div className="max-w-350 mx-auto">
           <div className="flex flex-col gap-24 md:gap-40">
@@ -170,8 +162,6 @@ export default function AllWork() {
               );
             })}
           </div>
-
-          {/* BOTTOM CTA omitted for brevity - remains the same but with higher top margin */}
         </div>
       </div>
     </main>

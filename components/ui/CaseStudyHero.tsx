@@ -28,7 +28,6 @@ export default function CaseStudyHero({ project }: { project: Project }) {
       </div>
 
       <div className="relative max-w-350 mx-auto w-full mb-20">
-        {/* ── Back link — ABOVE the title ─────────── */}
         <motion.div
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
@@ -45,7 +44,6 @@ export default function CaseStudyHero({ project }: { project: Project }) {
           </Link>
         </motion.div>
 
-        {/* ── Project title — category as eyebrow ─── */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}

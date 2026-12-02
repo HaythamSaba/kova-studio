@@ -8,7 +8,6 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/prefersReducedMotion";
 import Image from "next/image";
 
-// ── CTA + side elements entrance ───────────────────
 const fadeUpVariants = {
   hidden: { y: 24, opacity: 0 },
   visible: (delay: number) => ({
@@ -37,9 +36,9 @@ export default function Hero() {
       return;
 
     const ctx = gsap.context(() => {
-      // ── Text entrance — plays on mount, independent of scroll ──
-      // (previously gated behind the pinned scroll timeline below,
-      // so it stayed invisible until ~65% through a 2000px scroll)
+      // Text entrance plays on mount, independent of scroll — previously
+      // gated behind the pinned scroll timeline below, so it stayed
+      // invisible until ~65% through a 2000px scroll.
       gsap.fromTo(
         ".hero-item",
         { opacity: 0, y: 40 },
@@ -54,8 +53,8 @@ export default function Hero() {
       );
     }, containerRef);
 
-    // ── Image treatment — pinned/scrubbed on desktop, simple
-    // fade-in on mobile where pin + scrub + Lenis is jank-prone ──
+    // Image treatment: pinned/scrubbed on desktop, simple fade-in on
+    // mobile where pin + scrub + Lenis is jank-prone.
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
@@ -125,7 +124,6 @@ export default function Hero() {
       ref={containerRef}
       className="relative overflow-hidden min-h-screen flex flex-col justify-end pb-10 px-8 md:px-16"
     >
-      {/* ── Background image ──────────────────────── */}
       <div ref={HeroImgRef} className="absolute inset-0 z-0">
         <Image
           src="/images/bg.webp"
@@ -138,7 +136,6 @@ export default function Hero() {
         />
       </div>
 
-      {/* ── Top-right label ──────────────────────── */}
       <motion.p
         variants={fadeUpVariants}
         initial="hidden"
@@ -151,17 +148,14 @@ export default function Hero() {
         Ljubljana
       </motion.p>
 
-      {/* ── Main content ─────────────────────────── */}
       <div
         ref={heroContentRef}
         className="relative z-20 max-w-350 w-full mx-auto"
       >
-        {/* Eyebrow */}
         <p className="hero-item font-mono text-eyebrow uppercase tracking-eyebrow text-white mb-8">
           Selected Work · 2024
         </p>
 
-        {/* Headline */}
         <h1 className="hero-item font-serif text-hero leading-[0.92] tracking-tight text-text mb-12">
           <SplitText text="We forge brands" delay={0} stagger={0.025} />
 
@@ -176,15 +170,12 @@ export default function Hero() {
           </em>
         </h1>
 
-        {/* Bottom row */}
         <div className="hero-item flex flex-col md:flex-row md:items-end justify-between gap-8">
-          {/* Tagline */}
           <p className="font-sans text-white text-base max-w-sm leading-relaxed">
             We build digital identities and web experiences for brands that take
             the long view.
           </p>
 
-          {/* CTA */}
           <div className="flex items-center gap-8">
             <a
               href="#work"

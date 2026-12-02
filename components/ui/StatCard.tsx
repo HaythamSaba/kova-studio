@@ -1,4 +1,3 @@
-// components/ui/StatCard.tsx
 "use client";
 
 import { gsap } from "@/lib/gsap";
@@ -51,7 +50,6 @@ export default function StatCard({ stat, statsRef }: StatProps) {
   return (
     <div className="flex flex-col gap-3 px-8 first:pl-0 last:pr-0 border-r border-border last:border-r-0">
       <div className="flex items-baseline gap-1">
-        {/* Single ref — this card's counter only */}
         <span
           ref={counterRef}
           className="font-serif text-counter-sm leading-none text-text tabular-nums"

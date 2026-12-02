@@ -20,9 +20,7 @@ const CaseStudyFooterNav = forwardRef<
 ) {
   return (
     <div ref={ref} className="relative mb-0 overflow-hidden p-5">
-      {/* ── Image — absolutely fills the wrapper ─────── */}
-      {/* clipPath animated by GSAP — starts inset,       */}
-      {/* expands to cover everything including nav        */}
+      {/* clipPath animated by GSAP — starts inset, expands to cover everything including nav */}
       <div
         ref={imageInnerRef}
         className="absolute inset-0 z-0 top-20"
@@ -50,26 +48,21 @@ const CaseStudyFooterNav = forwardRef<
         />
       </div>
 
-      {/* ── Spacer — reserves the image's visual height ─ */}
-      {/* This is what makes the image "appear" to grow    */}
-      {/* from this aspect ratio upward as scroll expands  */}
+      {/* Spacer reserving the image's visual height — this is what makes
+          the image "appear" to grow from this aspect ratio as scroll expands */}
       <div className="relative z-10 w-full aspect-16/7" />
 
-      {/* ── Project navigation — sits on top of image ─── */}
-      {/* z-10 keeps it above the expanding image          */}
-      {/* Text is white since image is now the background  */}
+      {/* z-10 keeps the nav above the expanding image; text is white since
+          the image is now the background */}
       <div className="relative z-10 grid grid-cols-2">
-        {/* Divider line between cards */}
         <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
         <div className="absolute top-0 bottom-0 left-1/2 w-px bg-white/10" />
 
-        {/* Previous project */}
         <Link
           href={`/work/${prevProject.slug}`}
           data-cursor="hover"
           className="group px-8 md:px-14 py-12 md:py-16 flex flex-col gap-4"
         >
-          {/* Hover fill — subtle white tint */}
           <motion.div
             initial={{ opacity: 0 }}
             whileHover={{ opacity: 1 }}
@@ -81,7 +74,6 @@ const CaseStudyFooterNav = forwardRef<
             ← Previous
           </p>
 
-          {/* Project image thumbnail on hover */}
           <div className="relative">
             <p className="font-serif text-nav-title text-white/80 group-hover:text-white transition-colors duration-500 leading-tight">
               {prevProject.title}
@@ -91,7 +83,6 @@ const CaseStudyFooterNav = forwardRef<
             </p>
           </div>
 
-          {/* Arrow slides right on hover */}
           <motion.span
             animate={{ x: 0 }}
             whileHover={{ x: 6 }}
@@ -101,13 +92,11 @@ const CaseStudyFooterNav = forwardRef<
           </motion.span>
         </Link>
 
-        {/* Next project */}
         <Link
           href={`/work/${nextProject.slug}`}
           data-cursor="hover"
           className="group relative px-8 md:px-14 py-12 md:py-16 flex flex-col gap-4 items-end text-right"
         >
-          {/* Hover fill */}
           <motion.div
             initial={{ opacity: 0 }}
             whileHover={{ opacity: 1 }}
