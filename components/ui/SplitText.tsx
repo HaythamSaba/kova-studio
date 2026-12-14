@@ -45,32 +45,32 @@ export default function SplitText({
   const words = text.split(" ");
 
   return (
-    <motion.span
-      className={`inline-block ${className}`}
-      variants={containerVariants(delay, stagger)}
-      initial="hidden"
-      animate="visible"
-      aria-label={text}
-    >
-      {words.map((word, wordIndex) => (
-        <span
-          key={wordIndex}
-          aria-hidden="true"
-          className="inline-block whitespace-nowrap"
-        >
-          {word.split("").map((char, charIndex) => (
-            <span key={charIndex} className="inline-block">
-              <motion.span className="inline-block" variants={charVariants}>
-                {char}
-              </motion.span>
-            </span>
-          ))}
-          {/* Space between words — no animation, purely structural */}
-          {wordIndex < words.length - 1 && (
-            <span className="inline-block">&nbsp;</span>
-          )}
-        </span>
-      ))}
-    </motion.span>
+    <span className={`inline-block ${className}`}>
+      {/* Real text for screen readers — the split characters below are aria-hidden */}
+      <span className="sr-only">{text}</span>
+
+      <motion.span
+        aria-hidden="true"
+        className="inline-block"
+        variants={containerVariants(delay, stagger)}
+        initial="hidden"
+        animate="visible"
+      >
+        {words.map((word, wordIndex) => (
+          <span key={wordIndex} className="inline-block whitespace-nowrap">
+            {word.split("").map((char, charIndex) => (
+              <span key={charIndex} className="inline-block">
+                <motion.span className="inline-block" variants={charVariants}>
+                  {char}
+                </motion.span>
+              </span>
+            ))}
+            {wordIndex < words.length - 1 && (
+              <span className="inline-block">&nbsp;</span>
+            )}
+          </span>
+        ))}
+      </motion.span>
+    </span>
   );
 }
