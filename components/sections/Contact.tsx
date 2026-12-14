@@ -40,8 +40,7 @@ export default function Contact() {
       {/* Large faint serif character — pure decoration */}
       <div
         aria-hidden="true"
-        className="absolute -right-8 top-1/2 -translate-y-1/2 font-serif text-[400px] leading-none text-surface select-none pointer-events-none"
-        style={{ opacity: 0.9 }}
+        className="absolute -right-8 top-1/2 -translate-y-1/2 font-serif text-[400px] leading-none text-muted select-none pointer-events-none"
       >
         K
       </div>
