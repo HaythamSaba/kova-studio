@@ -33,8 +33,8 @@ export default function Footer() {
           </div>
           <div
             aria-hidden="true"
-            className="absolute -right-2 -top-30 font-serif md:text-[100px] lg:text-[400px] tracking-[-0.09em] leading-none text-accent select-none pointer-events-none"
-            style={{ opacity: 0.7 }}
+            className="absolute -right-2 -top-30 font-serif md:text-[100px] lg:text-[400px] tracking-[-0.13em] leading-none text-text select-none pointer-events-none"
+            // style={{ opacity: 0.7 }}
           >
             KOVA
           </div>
