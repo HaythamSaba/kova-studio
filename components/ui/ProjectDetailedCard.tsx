@@ -51,7 +51,7 @@ const ProjectDetailedCard = forwardRef<
           />
 
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <motion.h3
+            <motion.p
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{
                 opacity: isHovered ? 1 : 0,
@@ -60,7 +60,7 @@ const ProjectDetailedCard = forwardRef<
               className="text-white font-serif text-5xl z-20"
             >
               View Project
-            </motion.h3>
+            </motion.p>
           </div>
         </div>
 
@@ -73,9 +73,9 @@ const ProjectDetailedCard = forwardRef<
           </div>
 
           <div className="flex justify-between items-baseline">
-            <h3 className="font-serif text-2xl md:text-3xl text-text">
+            <h2 className="font-serif text-2xl md:text-3xl text-text">
               {project.title}
-            </h3>
+            </h2>
             <span className="font-mono text-[10px] text-muted">
               {project.year}
             </span>

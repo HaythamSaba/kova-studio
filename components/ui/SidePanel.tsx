@@ -26,7 +26,7 @@ export default function SidePanel({
       </p>
 
       <SectionTitle
-        as="h3"
+        as="h2"
         Left={titleLeft}
         Middle={titleMiddle}
         Right={titleRight}
